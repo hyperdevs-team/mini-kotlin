@@ -27,10 +27,8 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: |
-          # Adding the baseline .version file does not create another 5.0.1 release.
           if ! previous=$(git show "$BEFORE:.version" 2>/dev/null); then
-            echo 'No previous .version file; skipping the baseline commit.'
-            exit 0
+            previous=$(git describe --tags --abbrev=0 "$BEFORE")
           fi
           current=$(cat .version)
           if [[ "$previous" == "$current" ]]; then
