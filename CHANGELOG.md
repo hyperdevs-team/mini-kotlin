@@ -21,18 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -->
 
 ## [Unreleased]
+
+## [5.1.0] - 2026-12-05
 ### Added
-- No new features!
-### Changed
-- No changed features!
-### Deprecated
-- No deprecated features!
-### Removed
-- No removed features!
-### Fixed
-- No fixed issues!
-### Security
-- No security issues fixed!
+- Publish all seven Mini libraries to Maven Central under `io.github.hyperdevs-team.mini`.
 
 ## [5.0.1] - 2026-11-17
 ### Fixed
@@ -212,7 +204,8 @@ state (`success` or `failure`)
 ### Added
 - Initial architecture release.
 
-[Unreleased]: https://github.com/hyperdevs-team/mini-kotlin/compare/5.0.0...HEAD
+[Unreleased]: https://github.com/hyperdevs-team/mini-kotlin/compare/5.1.0...HEAD
+[5.1.0]: https://github.com/hyperdevs-team/mini-kotlin/compare/5.0.1...5.1.0
 [5.0.1]: https://github.com/hyperdevs-team/mini-kotlin/compare/5.0.0...5.0.1
 [5.0.0]: https://github.com/hyperdevs-team/mini-kotlin/compare/4.1.0...5.0.0
 [4.1.0]: https://github.com/hyperdevs-team/mini-kotlin/compare/4.0.0...4.1.0

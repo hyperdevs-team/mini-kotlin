@@ -536,6 +536,61 @@ afterEvaluate {
 }
 ```
 
+## Publishing to Maven Central
+
+The seven Mini libraries are published together to Maven Central under
+`io.github.hyperdevs-team.mini`.
+Their shared version comes from `.version`, which the sample app also uses.
+To release a new version, open a PR that updates `.version` and adds a dated
+entry to `CHANGELOG.md`. When the PR merges into `master`, the release workflow
+builds the libraries, publishes them to Maven Central, and creates the matching
+Git tag and GitHub release from that changelog entry. Maven Central does not
+allow you to replace a published version.
+
+To upload a release, you need a Portal token for authentication and a PGP key
+to sign the libraries. First, create a [Central Portal user token](https://central.sonatype.org/publish/generate-portal-token/)
+and a [PGP signing key](https://central.sonatype.org/publish/requirements/gpg/).
+Then, create a `publishing.properties` file in the project root. It is ignored
+by Git, so you can keep your local release credentials there:
+
+```properties
+mavenCentralUsername=<Portal token username>
+mavenCentralPassword=<Portal token password>
+mavenSigningKey=-----BEGIN PGP PRIVATE KEY BLOCK-----\n...\n-----END PGP PRIVATE KEY BLOCK-----
+mavenSigningPassword=<PGP key passphrase>
+```
+
+For `mavenSigningKey`, put the ASCII-armored private key on one line and write its
+line breaks as `\n`. You can also use your user-level
+`~/.gradle/gradle.properties` file, or set these environment variables in CI:
+
+- `MAVEN_CENTRAL_USERNAME`: the Portal token username.
+- `MAVEN_CENTRAL_PASSWORD`: the Portal token password.
+- `MAVEN_SIGNING_KEY`: your ASCII-armored private PGP key.
+- `MAVEN_SIGNING_PASSWORD`: the PGP key passphrase.
+
+For automated releases, add those four variables as GitHub Actions repository
+secrets. The repository's `draft-mini-release` skill can prepare the version and
+changelog PR. The workflow publishes only when `.version` changes on `master`.
+
+Once your credentials are set, build the release bundle and check that it
+contains all seven libraries, their source and Javadoc JARs, POMs, and `.asc`
+signatures:
+
+```sh
+./gradlew nmcpZipAggregation
+unzip -l build/nmcp/zip/aggregation.zip
+```
+
+For a manual release, upload the bundle to Maven Central:
+
+```sh
+./gradlew publishAggregationToCentralPortal
+```
+
+The upload waits for automatic publication after validation. You can check its status in
+[Central Portal Deployments](https://central.sonatype.com/publishing/deployments).
+
 ## Acknowledgements
 The work in this repository up to April 30th, 2021 was done by [bq](https://github.com/bq).
 Thanks for all the work!!

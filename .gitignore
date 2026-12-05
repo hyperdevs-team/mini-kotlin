@@ -1,6 +1,8 @@
 *.iml
 .gradle
 /local.properties
+/publishing.properties
+__pycache__/
 /.idea/workspace.xml
 /.idea/libraries
 .DS_Store
