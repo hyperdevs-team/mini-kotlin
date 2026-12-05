@@ -76,8 +76,6 @@ compose-materialicons = { group = "androidx.compose.material", name = "material-
 compose-navigation = { group = "androidx.navigation", name = "navigation-compose", version.ref = "compose-navigation" }
 compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "compose-material3" }
 
-androidgitversion = { group = "com.gladed.androidgitversion", name = "gradle-android-git-version", version = "0.4.14" }
-
 kotlinpoet = { group = "com.squareup", name = "kotlinpoet", version.ref = "kotlinpoet" }
 kotlinpoet-ksp = { group = "com.squareup", name = "kotlinpoet-ksp", version.ref = "kotlinpoet" }
 

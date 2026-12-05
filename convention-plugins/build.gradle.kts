@@ -21,7 +21,6 @@ plugins {
 
 dependencies {
     compileOnly(libs.android.gradle)
-    implementation(libs.androidgitversion)
 }
 
 java {

@@ -15,6 +15,7 @@
  */
 
 import java.util.Properties
+import java.time.Duration
 
 plugins {
     alias(libs.plugins.android.application) apply false
@@ -50,6 +51,7 @@ nmcpAggregation {
             .orElse(localPublishingProperty("mavenCentralPassword"))
             .orElse(providers.gradleProperty("mavenCentralPassword"))
         publishingType = "AUTOMATIC"
+        publishingTimeout = Duration.ofHours(1)
     }
 }
 

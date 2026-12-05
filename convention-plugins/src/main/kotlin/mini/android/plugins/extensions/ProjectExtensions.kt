@@ -18,7 +18,6 @@ package mini.android.plugins.extensions
 
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.gradle.LibraryExtension
-import com.gladed.androidgitversion.AndroidGitVersionExtension
 import org.gradle.api.Project
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.api.provider.Provider
@@ -32,16 +31,19 @@ import java.util.Properties
 data class Version(val name: String, val code: Int)
 
 internal fun Project.applyVersioning(): Version {
-    pluginManager.apply("com.gladed.androidgitversion")
-    project.extensions.configure<AndroidGitVersionExtension> {
-        codeFormat = "MNNPP"
-        baseCode = 1
+    val name = providers.fileContents(rootProject.layout.projectDirectory.file(".version"))
+        .asText.get().trim()
+    val match = Regex("(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)")
+        .matchEntire(name) ?: error(".version must contain a stable semantic version (major.minor.patch)")
+    val (major, minor, patch) = match.destructured
+    require(minor.toInt() < 1000 && patch.toInt() < 1000) {
+        "The sample app version code supports minor and patch values below 1000"
     }
-
-    return Version(
-        project.extensions.getByType(AndroidGitVersionExtension::class.java).name(),
-        project.extensions.getByType(AndroidGitVersionExtension::class.java).code()
+    val code = Math.addExact(
+        Math.addExact(Math.multiplyExact(major.toInt(), 1_000_000), minor.toInt() * 1_000),
+        patch.toInt()
     )
+    return Version(name, code)
 }
 
 internal fun Project.applyAndroidAppVersioning(versionName: String, versionCode: Int) {

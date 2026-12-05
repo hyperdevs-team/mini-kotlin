@@ -212,7 +212,7 @@ state (`success` or `failure`)
 ### Added
 - Initial architecture release.
 
-[Unreleased]: https://github.com/hyperdevs-team/mini-kotlin/compare/5.0.0...HEAD
+[Unreleased]: https://github.com/hyperdevs-team/mini-kotlin/compare/5.0.1...HEAD
 [5.0.1]: https://github.com/hyperdevs-team/mini-kotlin/compare/5.0.0...5.0.1
 [5.0.0]: https://github.com/hyperdevs-team/mini-kotlin/compare/4.1.0...5.0.0
 [4.1.0]: https://github.com/hyperdevs-team/mini-kotlin/compare/4.0.0...4.1.0
