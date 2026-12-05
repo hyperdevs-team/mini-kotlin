@@ -18,6 +18,7 @@ plugins {
     id("idea")
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.convention.javaLib)
+    alias(libs.plugins.nmcp.publisher)
 }
 
 dependencies {

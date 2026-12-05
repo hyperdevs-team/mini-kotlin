@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
@@ -24,10 +26,41 @@ plugins {
     alias(libs.plugins.kotlin.ksp) apply false
 
     alias(libs.plugins.versions)
+
+    alias(libs.plugins.nmcp.aggregation)
+    alias(libs.plugins.nmcp.publisher) apply false
 }
 
 allprojects {
-    group = "com.hyperdevs.mini"
+    group = "io.github.hyperdevs-team.mini"
+}
+
+fun localPublishingProperty(name: String) = providers
+    .fileContents(layout.projectDirectory.file("publishing.properties"))
+    .asText.map { text ->
+        Properties().apply { load(text.reader()) }.getProperty(name)
+    }
+
+nmcpAggregation {
+    centralPortal {
+        username = providers.environmentVariable("MAVEN_CENTRAL_USERNAME")
+            .orElse(localPublishingProperty("mavenCentralUsername"))
+            .orElse(providers.gradleProperty("mavenCentralUsername"))
+        password = providers.environmentVariable("MAVEN_CENTRAL_PASSWORD")
+            .orElse(localPublishingProperty("mavenCentralPassword"))
+            .orElse(providers.gradleProperty("mavenCentralPassword"))
+        publishingType = "AUTOMATIC"
+    }
+}
+
+dependencies {
+    nmcpAggregation(project(":mini-common"))
+    nmcpAggregation(project(":mini-android"))
+    nmcpAggregation(project(":mini-processor"))
+    nmcpAggregation(project(":mini-kodein"))
+    nmcpAggregation(project(":mini-kodein-android"))
+    nmcpAggregation(project(":mini-kodein-android-compose"))
+    nmcpAggregation(project(":mini-testing"))
 }
 
 tasks {

@@ -21,10 +21,13 @@ import com.android.build.gradle.LibraryExtension
 import com.gladed.androidgitversion.AndroidGitVersionExtension
 import org.gradle.api.Project
 import org.gradle.api.plugins.JavaPluginExtension
+import org.gradle.api.provider.Provider
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.publish.maven.internal.publication.DefaultMavenPom
 import org.gradle.kotlin.dsl.configure
+import org.gradle.plugins.signing.SigningExtension
+import java.util.Properties
 
 data class Version(val name: String, val code: Int)
 
@@ -54,6 +57,7 @@ internal fun Project.applyAndroidLibPublishing(versionName: String) {
     val publishingName = "release"
 
     pluginManager.apply("maven-publish")
+    configurePublicationSigning()
 
     project.extensions.configure<LibraryExtension> {
         publishing {
@@ -67,7 +71,7 @@ internal fun Project.applyAndroidLibPublishing(versionName: String) {
     project.afterEvaluate {
         project.extensions.configure<PublishingExtension> {
             publications {
-                create(publishingName, MavenPublication::class.java) {
+                val publication = create(publishingName, MavenPublication::class.java) {
                     from(components.getByName(publishingName))
 
                     artifactId = project.name
@@ -78,6 +82,7 @@ internal fun Project.applyAndroidLibPublishing(versionName: String) {
                         versionName
                     )
                 }
+                project.extensions.getByType(SigningExtension::class.java).sign(publication)
             }
         }
     }
@@ -88,6 +93,7 @@ internal fun Project.applyJavaLibPublishing(versionName: String) {
 
     pluginManager.apply("java")
     pluginManager.apply("maven-publish")
+    configurePublicationSigning()
 
     project.extensions.configure<JavaPluginExtension> {
         withSourcesJar()
@@ -96,7 +102,7 @@ internal fun Project.applyJavaLibPublishing(versionName: String) {
 
     project.extensions.configure<PublishingExtension> {
         publications {
-            create(publishingName, MavenPublication::class.java) {
+            val publication = create(publishingName, MavenPublication::class.java) {
                 from(components.getByName("java"))
 
                 artifactId = project.name
@@ -107,6 +113,28 @@ internal fun Project.applyJavaLibPublishing(versionName: String) {
                     versionName
                 )
             }
+            project.extensions.getByType(SigningExtension::class.java).sign(publication)
         }
     }
 }
+
+private fun Project.configurePublicationSigning() {
+    pluginManager.apply("signing")
+    extensions.configure<SigningExtension> {
+        val key = providers.environmentVariable("MAVEN_SIGNING_KEY")
+            .orElse(localPublishingProperty("mavenSigningKey"))
+            .orElse(providers.gradleProperty("mavenSigningKey")).orNull
+        if (key != null) {
+            val password = providers.environmentVariable("MAVEN_SIGNING_PASSWORD")
+                .orElse(localPublishingProperty("mavenSigningPassword"))
+                .orElse(providers.gradleProperty("mavenSigningPassword")).orNull
+            useInMemoryPgpKeys(key, password)
+        }
+    }
+}
+
+private fun Project.localPublishingProperty(name: String): Provider<String> = providers
+    .fileContents(rootProject.layout.projectDirectory.file("publishing.properties"))
+    .asText.map { text ->
+        Properties().apply { load(text.reader()) }.getProperty(name)
+    }
