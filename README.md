@@ -1,5 +1,5 @@
 # Mini
-[![Release](https://jitpack.io/v/hyperdevs-team/mini-kotlin.svg)](https://jitpack.io/#hyperdevs-team/mini-kotlin)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.hyperdevs-team.mini/mini-android?label=Maven%20Central)](https://central.sonatype.com/artifact/io.github.hyperdevs-team.mini/mini-android)
 
 Mini is a minimal Flux architecture written in Kotlin that also adds a mix of useful features to build UIs fast.
 
@@ -10,14 +10,15 @@ Feature development using Mini is fast compared to traditional architectures (li
 ## Setting Up
 ### Import the library
 
-First, add the following dependencies to your main `build.gradle` so you can import the library dependencies:
+Use [Maven Central](https://central.sonatype.com/artifact/io.github.hyperdevs-team.mini/mini-android) for regular use. Add it to the dependency repositories in your project's `settings.gradle` (or `settings.gradle.kts`):
 
 <details open><summary>Groovy</summary>
 
 ```groovy
-buildscript {
-    repositories { 
-        maven { url "https://jitpack.io" }
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
     }
 }
 ```
@@ -27,16 +28,17 @@ buildscript {
 <details><summary>Kotlin</summary>
 
 ```kotlin
-buildscript {
-    repositories { 
-        maven("https://jitpack.io")
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
     }
 }
 ```
 
 </details>
 
-Then, add the following dependencies to your module's `build.gradle`:
+Then add the libraries you need to your module's `build.gradle` (or `build.gradle.kts`). Check the Maven Central link above for the latest available version. Choose either KAPT or KSP for the processor.
 
 <details open><summary>Groovy</summary>
 
@@ -44,21 +46,21 @@ Then, add the following dependencies to your module's `build.gradle`:
 dependencies {
     def mini_version = "<latest_version>"
     // Minimum working dependencies
-    implementation "com.github.hyperdevs-team.mini-kotlin:mini-android:$mini_version"
+    implementation "io.github.hyperdevs-team.mini:mini-android:$mini_version"
     // Use kapt as your annotation processor
-    kapt "com.github.hyperdevs-team.mini-kotlin:mini-processor:$mini_version"
+    kapt "io.github.hyperdevs-team.mini:mini-processor:$mini_version"
     // Or ksp if you prefer using Kotlin Symbol Processing (requires extra dependencies)
-    ksp "com.github.hyperdevs-team.mini-kotlin:mini-processor:$mini_version"
+    ksp "io.github.hyperdevs-team.mini:mini-processor:$mini_version"
 
     // Kodein helper libraries
-    implementation "com.github.hyperdevs-team.mini-kotlin:mini-kodein:$mini_version"
-    implementation "com.github.hyperdevs-team.mini-kotlin:mini-kodein-android:$mini_version"
+    implementation "io.github.hyperdevs-team.mini:mini-kodein:$mini_version"
+    implementation "io.github.hyperdevs-team.mini:mini-kodein-android:$mini_version"
 
     // Kodein helper library for view models scoped to the Navigation component's graph in Jetpack Compose
-    implementation "com.github.hyperdevs-team.mini-kotlin:mini-kodein-android-compose:$mini_version"
+    implementation "io.github.hyperdevs-team.mini:mini-kodein-android-compose:$mini_version"
 
     // Android Testing helper libraries
-    androidTestImplementation "com.github.hyperdevs-team.mini-kotlin:mini-testing:$mini_version"
+    androidTestImplementation "io.github.hyperdevs-team.mini:mini-testing:$mini_version"
 }
 ```
 
@@ -70,21 +72,21 @@ dependencies {
 dependencies {
     val miniVersion = "<latest_version>"
     // Minimum working dependencies
-    implementation("com.github.hyperdevs-team.mini-kotlin:mini-android:$miniVersion")
+    implementation("io.github.hyperdevs-team.mini:mini-android:$miniVersion")
     // Use kapt as your annotation processor
-    kapt("com.github.hyperdevs-team.mini-kotlin:mini-processor:$miniVersion")
+    kapt("io.github.hyperdevs-team.mini:mini-processor:$miniVersion")
     // Or ksp if you prefer using Kotlin Symbol Processing (requires extra dependencies)
-    ksp("com.github.hyperdevs-team.mini-kotlin:mini-processor:$miniVersion")
+    ksp("io.github.hyperdevs-team.mini:mini-processor:$miniVersion")
 
     // Kodein helper libraries
-    implementation("com.github.hyperdevs-team.mini-kotlin:mini-kodein:$miniVersion")
-    implementation("com.github.hyperdevs-team.mini-kotlin:mini-kodein-android:$miniVersion")
+    implementation("io.github.hyperdevs-team.mini:mini-kodein:$miniVersion")
+    implementation("io.github.hyperdevs-team.mini:mini-kodein-android:$miniVersion")
 
     // Kodein helper library for view models scoped to the Navigation component's graph in Jetpack Compose
-    implementation("com.github.hyperdevs-team.mini-kotlin:mini-kodein-android-compose:$miniVersion")
+    implementation("io.github.hyperdevs-team.mini:mini-kodein-android-compose:$miniVersion")
 
     // Android Testing helper libraries
-    androidTestImplementation("com.github.hyperdevs-team.mini-kotlin:mini-testing:$miniVersion")
+    androidTestImplementation("io.github.hyperdevs-team.mini:mini-testing:$miniVersion")
 }
 ```
 
@@ -116,7 +118,7 @@ And this to your module's `build.gradle`
 ```groovy
 apply plugin: "com.google.devtools.ksp"
 
-ksp "com.github.hyperdevs-team.mini-kotlin:mini-processor:$mini_version"
+ksp "io.github.hyperdevs-team.mini:mini-processor:$mini_version"
 ```
 
 </details>
@@ -127,19 +129,19 @@ Add this to your main `build.gradle.kts`:
 ```kotlin
 buildscript {
     dependencies {
-        val kspVersion = <latest_ksp_version>
+        val kspVersion = "<latest_ksp_version>"
         classpath("com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:${kspVersion}")
     }
 }
 ```
 
 And this to your module's `build.gradle.kts`
-```groovy
+```kotlin
 plugins {
-    id "com.google.devtools.ksp"
+    id("com.google.devtools.ksp")
 }
 
-ksp("com.github.hyperdevs-team.mini-kotlin:mini-processor:${miniVersion}")
+ksp("io.github.hyperdevs-team.mini:mini-processor:${miniVersion}")
 ```
 
 </details>
@@ -493,49 +495,6 @@ These checks cover explicit local registry bootstrap, reducer-only modules, KAPT
 
 The Android sample app also includes `CounterFeatureSampleActivity`, which uses a feature module that owns its own local Mini runtime.
 
-## Known issues
-### KSP gotchas
-#### KSP code is not recognized by the IntelliJ IDEs
-You may find that KSP generated sources are not indexed by IntelliJ IDEs. You can solve this by
-declaring the proper source sets in your build.gradle:
-
-For Android apps:
-```groovy
-applicationVariants.all { variant ->
-    kotlin.sourceSets {
-        def flavors = variant.productFlavors.indexed().collect { index, item ->
-            def flavorName = item.name
-            if (index > 0) return flavorName.capitalize() else flavorName
-        }.join("")
-
-        debug {
-            getByName(flavors) {
-                kotlin.srcDirs += "build/generated/ksp/${flavors}Debug/kotlin"
-            }
-        }
-
-        release {
-            getByName(flavors) {
-                kotlin.srcDirs += "build/generated/ksp/${flavors}Release/kotlin"
-            }
-        }
-    }
-}
-```
-
-#### KSP code generates code for test source sets
-You may encounter that KSP also runs over test source sets, so if you set any code related to Mini
-in test sources, it will generate code that may override your main source set generated code.
-
-A workaround to avoid this is to disable any KSP task for test source sets:
-```groovy
-afterEvaluate {
-    tasks.matching {
-        it.name.startsWith("ksp") && it.name.endsWith("TestKotlin")
-    }.configureEach { it.enabled = false }
-}
-```
-
 ## Publishing to Maven Central
 
 The seven Mini libraries are published together to Maven Central under
@@ -590,6 +549,49 @@ For a manual release, upload the bundle to Maven Central:
 
 The upload waits for automatic publication after validation. You can check its status in
 [Central Portal Deployments](https://central.sonatype.com/publishing/deployments).
+
+## Known issues
+### KSP gotchas
+#### KSP code is not recognized by the IntelliJ IDEs
+You may find that KSP generated sources are not indexed by IntelliJ IDEs. You can solve this by
+declaring the proper source sets in your build.gradle:
+
+For Android apps:
+```groovy
+applicationVariants.all { variant ->
+    kotlin.sourceSets {
+        def flavors = variant.productFlavors.indexed().collect { index, item ->
+            def flavorName = item.name
+            if (index > 0) return flavorName.capitalize() else flavorName
+        }.join("")
+
+        debug {
+            getByName(flavors) {
+                kotlin.srcDirs += "build/generated/ksp/${flavors}Debug/kotlin"
+            }
+        }
+
+        release {
+            getByName(flavors) {
+                kotlin.srcDirs += "build/generated/ksp/${flavors}Release/kotlin"
+            }
+        }
+    }
+}
+```
+
+#### KSP code generates code for test source sets
+You may encounter that KSP also runs over test source sets, so if you set any code related to Mini
+in test sources, it will generate code that may override your main source set generated code.
+
+A workaround to avoid this is to disable any KSP task for test source sets:
+```groovy
+afterEvaluate {
+    tasks.matching {
+        it.name.startsWith("ksp") && it.name.endsWith("TestKotlin")
+    }.configureEach { it.enabled = false }
+}
+```
 
 ## Acknowledgements
 The work in this repository up to April 30th, 2021 was done by [bq](https://github.com/bq).

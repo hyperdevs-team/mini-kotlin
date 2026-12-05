@@ -41,7 +41,6 @@ pluginManagement {
         google()
         mavenCentral()
         gradlePluginPortal()
-        maven { url = java.net.URI("https://jitpack.io") }
     }
 }
 
@@ -52,6 +51,5 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         gradlePluginPortal()
-        maven { url = java.net.URI("https://jitpack.io") }
     }
 }
